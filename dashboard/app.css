@@ -1,0 +1,129 @@
+/* Token Launch Radar — dark terminal theme. No network, no webfonts. */
+:root {
+  --bg: #0b1220;
+  --panel: #101a2c;
+  --panel2: #0e1626;
+  --line: #1e2c47;
+  --line2: #2a3c5e;
+  --text: #e6edf7;
+  --muted: #8fa3bf;
+  --faint: #5d6f8c;
+  --amber: #f2b234;
+  --teal: #2dd4bf;
+  --red: #f87171;
+  --yellow: #facc15;
+  --blue: #7aa8ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+h1 { font-size: 26px; line-height: 1.2; margin: 6px 0 8px; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+.masthead { max-width: 1240px; margin: 0 auto; padding: 22px 20px 6px; }
+.eyebrow {
+  display: flex; justify-content: space-between; gap: 12px;
+  color: var(--amber); font-weight: 700; letter-spacing: 0.14em; font-size: 11px;
+}
+.eyebrow span:last-child { color: var(--muted); letter-spacing: 0.02em; font-weight: 400; }
+.thesis { color: var(--muted); max-width: 900px; margin: 0; font-size: 14px; }
+.kpis {
+  max-width: 1240px; margin: 14px auto 0; padding: 0 20px;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;
+}
+.kpi {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; min-width: 0;
+}
+.kpi .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.kpi .v { font-size: 21px; font-weight: 700; margin-top: 2px; white-space: nowrap; }
+.kpi .v small { font-size: 12px; color: var(--muted); font-weight: 400; }
+.kpi .s { font-size: 11px; color: var(--faint); margin-top: 2px; }
+.strip {
+  max-width: 1240px; margin: 10px auto 0; padding: 10px 20px;
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 8px;
+  font-size: 12.5px; color: var(--muted);
+}
+.strip b, .strip strong { color: var(--text); }
+.strip .mono, .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; }
+.formula { border-left: 3px solid var(--amber); }
+.accounting { border-left: 3px solid var(--teal); }
+.integrity { border-left: 3px solid var(--blue); font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; font-size: 11.5px; }
+.panel {
+  max-width: 1240px; margin: 14px auto 0; padding: 14px 20px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+}
+.note { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+td.l, th.l { text-align: left; }
+.mini td, .mini th { text-align: left; }
+.mini td.num, .mini th.num { text-align: right; }
+.mini td:first-child { font-weight: 600; }
+.controls { max-width: 1240px; margin: 16px auto 0; padding: 0 20px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  background: var(--panel); color: var(--text); border: 1px solid var(--line2);
+  border-radius: 999px; padding: 5px 12px; font: inherit; cursor: pointer;
+}
+.pill[aria-pressed="true"] { background: var(--amber); color: #111; border-color: var(--amber); font-weight: 700; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: end; }
+.filters label { color: var(--muted); font-size: 11px; display: flex; flex-direction: column; gap: 3px; }
+select, input[type="search"] {
+  background: var(--panel); color: var(--text); border: 1px solid var(--line2);
+  border-radius: 6px; padding: 6px 8px; font: inherit;
+}
+button {
+  background: var(--panel); color: var(--text); border: 1px solid var(--line2);
+  border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer;
+}
+.board-panel { padding: 6px 10px; overflow-x: auto; }
+.board tbody tr { cursor: pointer; }
+.board tbody tr:hover { background: #16233c; }
+.board .name { font-weight: 600; text-align: left; }
+.board .slug { color: var(--faint); font-size: 11px; }
+.pos { color: var(--teal); }
+.neg { color: var(--red); }
+.verdict { font-weight: 700; border-radius: 4px; padding: 1px 7px; font-size: 12px; }
+.verdict.v0 { background: rgba(45, 212, 191, 0.16); color: var(--teal); }
+.verdict.v1 { background: rgba(250, 204, 21, 0.14); color: var(--yellow); }
+.verdict.v2 { background: rgba(248, 113, 113, 0.14); color: var(--red); }
+#detail-view { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+#detail-view a { color: var(--amber); }
+.detail-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+.detail-head h2 { font-size: 22px; margin: 0; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.detail-grid .box {
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+}
+.detail-grid .box h3 { margin: 0 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.kv { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.kv:last-child { border-bottom: 0; }
+.kv span:first-child { color: var(--muted); }
+.plan { counter-reset: step; margin: 10px 0 0; padding: 0; list-style: none; }
+.plan li {
+  counter-increment: step; padding: 8px 0 8px 34px; position: relative;
+  border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.plan li:last-child { border-bottom: 0; }
+.plan li::before {
+  content: counter(step); position: absolute; left: 0; top: 8px;
+  width: 22px; height: 22px; border-radius: 50%; background: var(--amber); color: #111;
+  font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;
+}
+footer { max-width: 1240px; margin: 18px auto 30px; padding: 0 20px; color: var(--muted); }
+footer h2 { color: var(--text); }
+#method p { margin: 6px 0; }
+#method code { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; color: var(--text); font-size: 12px; }
+svg text { fill: var(--muted); font-size: 10px; }
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(3, 1fr); }
+  .detail-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 21px; }
+}

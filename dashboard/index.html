@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by what their launch would be worth</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="eyebrow"><span>TOKEN LAUNCH RADAR</span><span id="asof"></span></div>
+  <h1>Pre-token protocols, ranked by what their launch would be worth</h1>
+  <p class="thesis">Every protocol below records no token. The board prices the launch it
+  may one day have — from its own TVL, its growth and how long it has run
+  without a token — and says, in dollars per hour after costs, whether
+  farming it is worth your time. Nothing here predicts whether or when a
+  token is issued.</p>
+</header>
+
+<section id="kpis" class="kpis" aria-label="Validation at a glance"></section>
+
+<section class="strip formula" id="formula"></section>
+
+<section class="strip accounting" id="accounting"></section>
+
+<section class="strip integrity" id="integrity"></section>
+
+<section class="panel" id="validation-panel">
+  <h2>How the numbers were tested</h2>
+  <p class="note">Every term below was fitted on one half of the data and tested on the
+  other half, then the halves were swapped. A term stays only if it wins on
+  both halves. Nothing is fitted on the protocols it ranks.</p>
+  <table id="validation-table" class="mini"></table>
+</section>
+
+<main id="board-view">
+  <section class="controls">
+    <div class="pills" id="verdict-pills" role="group" aria-label="Filter by verdict"></div>
+    <div class="filters">
+      <label>Category <select id="f-category"></select></label>
+      <label>Chain <select id="f-chain"></select></label>
+      <label>Search <input id="f-search" type="search" placeholder="name or slug"></label>
+      <label>Sort <select id="f-sort">
+        <option value="rank">Rank</option>
+        <option value="value">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="nph">Net / hour</option>
+      </select></label>
+      <button id="export-csv" type="button">CSV</button>
+    </div>
+    <p class="note" id="filter-summary"></p>
+  </section>
+  <section class="panel board-panel">
+    <table id="board" class="board"></table>
+  </section>
+  <p class="note">Click any row for its detail view: how the figure is made, its nearest
+  priced peers, the size curve, and the full farm plan with costs.</p>
+</main>
+
+<main id="detail-view" hidden>
+  <p><a href="#" id="back-link">&larr; Back to the board</a></p>
+  <section id="detail"></section>
+</main>
+
+<footer>
+  <h2>Method, in full</h2>
+  <div id="method"></div>
+  <p class="note">This board is the entry’s own claim, never make.fun’s. A protocol is
+  described as recording no token, never as having none: its DefiLlama
+  record may simply not carry one. Snapshot: DefiLlama protocols, fetched
+  2026-11-14, 758 protocols at or above $5,000,000 TVL.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
